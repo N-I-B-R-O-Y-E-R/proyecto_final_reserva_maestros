@@ -31,50 +31,70 @@ $espacios_activos = array_filter($espacios, function ($e) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Académico UDS</title>
-    
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js'></script>
 
     <style>
-        body { 
-            font-family: 'Poppins', sans-serif; 
-            background-color: #f4f7fe; 
-            color: #2b3674; 
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7fe;
+            color: #2b3674;
         }
-        
+
         .navbar {
             background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%) !important;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
             padding: 12px 0;
         }
-        .navbar-brand { font-weight: 700; letter-spacing: 0.5px; font-size: 1.4rem; }
-        .nav-link { font-weight: 500; opacity: 0.8; transition: opacity 0.3s; }
-        .nav-link:hover, .nav-link.active { opacity: 1; color: #fff !important; }
-        
-        .card-custom { 
-            border-radius: 16px; 
-            border: none; 
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            opacity: 1;
+            color: #fff !important;
+        }
+
+        .card-custom {
+            border-radius: 16px;
+            border: none;
             background: #ffffff;
-            box-shadow: 0 10px 30px 0 rgba(82, 63, 105, 0.05); 
+            box-shadow: 0 10px 30px 0 rgba(82, 63, 105, 0.05);
             transition: all 0.3s ease;
             overflow: hidden;
         }
+
         .card-custom:hover {
             transform: translateY(-3px);
             box-shadow: 0 15px 35px 0 rgba(82, 63, 105, 0.1);
         }
+
         .card-header {
             background-color: transparent !important;
             border-bottom: 1px solid #e9edf7 !important;
             padding-top: 20px;
         }
-        
-        .table-responsive .table { margin-bottom: 0; }
+
+        .table-responsive .table {
+            margin-bottom: 0;
+        }
+
         .table-responsive .table th {
             font-weight: 600;
             color: #a3aed1;
@@ -85,38 +105,118 @@ $espacios_activos = array_filter($espacios, function ($e) {
             padding: 15px;
             background-color: #f8f9fa;
         }
+
         .table-responsive .table td {
             vertical-align: middle;
             color: #2b3674;
             padding: 15px;
             border-bottom: 1px solid #f4f7fe;
         }
-        
-        .badge { padding: 7px 12px; border-radius: 8px; font-weight: 500; letter-spacing: 0.3px; }
-        .btn { border-radius: 8px; font-weight: 500; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-        .btn-primary { background-color: #4318FF; border-color: #4318FF; }
-        .btn-primary:hover { background-color: #3311db; box-shadow: 0 5px 15px rgba(67, 24, 255, 0.3); }
-        .btn-danger { background-color: #e3342f; }
-        .form-control, .form-select {
-            border-radius: 10px; border: 1px solid #e2e8f0; padding: 10px 15px; color: #2b3674; font-size: 0.9rem; background-color: #f8f9fc;
-        }
-        .form-control:focus, .form-select:focus {
-            box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.1); border-color: #4318FF; background-color: #ffffff;
+
+        .badge {
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
         }
 
-        .fc { font-family: 'Poppins', sans-serif; }
-        .fc .fc-toolbar-title { font-weight: 700; color: #2b3674; font-size: 1.3rem !important; }
-        .fc .fc-button-primary {
-            background-color: #4318FF !important; border: none !important; border-radius: 8px !important;
-            text-transform: capitalize; font-weight: 500; padding: 8px 15px !important; box-shadow: none !important;
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
         }
-        .fc .fc-button-primary:hover { background-color: #3311db !important; }
-        .fc .fc-button-primary:not(:disabled).fc-button-active { background-color: #2b3674 !important; }
-        .fc-theme-standard td, .fc-theme-standard th { border-color: #e9edf7 !important; }
-        .fc .fc-col-header-cell-cushion { color: #2b3674; font-weight: 600; padding: 10px 0; text-decoration: none; }
-        .fc-timegrid-slot-label-cushion { font-size: 0.8rem; color: #a3aed1; }
-        .fc-event { border: none !important; border-radius: 4px !important; padding: 2px 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .fc-event-main { font-weight: 500; font-size: 0.8rem; }
+
+        .btn-primary {
+            background-color: #4318FF;
+            border-color: #4318FF;
+        }
+
+        .btn-primary:hover {
+            background-color: #3311db;
+            box-shadow: 0 5px 15px rgba(67, 24, 255, 0.3);
+        }
+
+        .btn-danger {
+            background-color: #e3342f;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            padding: 10px 15px;
+            color: #2b3674;
+            font-size: 0.9rem;
+            background-color: #f8f9fc;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.1);
+            border-color: #4318FF;
+            background-color: #ffffff;
+        }
+
+        .fc {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .fc .fc-toolbar-title {
+            font-weight: 700;
+            color: #2b3674;
+            font-size: 1.3rem !important;
+        }
+
+        .fc .fc-button-primary {
+            background-color: #4318FF !important;
+            border: none !important;
+            border-radius: 8px !important;
+            text-transform: capitalize;
+            font-weight: 500;
+            padding: 8px 15px !important;
+            box-shadow: none !important;
+        }
+
+        .fc .fc-button-primary:hover {
+            background-color: #3311db !important;
+        }
+
+        .fc .fc-button-primary:not(:disabled).fc-button-active {
+            background-color: #2b3674 !important;
+        }
+
+        .fc-theme-standard td,
+        .fc-theme-standard th {
+            border-color: #e9edf7 !important;
+        }
+
+        .fc .fc-col-header-cell-cushion {
+            color: #2b3674;
+            font-weight: 600;
+            padding: 10px 0;
+            text-decoration: none;
+        }
+
+        .fc-timegrid-slot-label-cushion {
+            font-size: 0.8rem;
+            color: #a3aed1;
+        }
+
+        .fc-event {
+            border: none !important;
+            border-radius: 4px !important;
+            padding: 2px 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .fc-event-main {
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
     </style>
 </head>
 
@@ -125,12 +225,22 @@ $espacios_activos = array_filter($espacios, function ($e) {
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow-sm">
         <div class="container-fluid px-4">
             <a class="navbar-brand fw-bold" href="#">🎓 Portal Académico</a>
-            <div class="d-flex align-items-center">
-                <span class="navbar-text text-white me-3 fw-medium">Prof. <?php echo htmlspecialchars($_SESSION['nombre']); ?></span>
-                <a href="../auth/logout.php" class="btn btn-light btn-sm fw-bold text-primary">Cerrar Sesión</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.php"><i class="bi bi-person-circle me-1"></i>Mi Perfil</a>
+                    </li>
+                    <div class="d-flex align-items-center">
+                        <span class="navbar-text text-white me-3 fw-medium">Prof. <?php echo htmlspecialchars($_SESSION['nombre']); ?></span>
+                        <a href="../auth/logout.php" class="btn btn-light btn-sm fw-bold text-primary">Cerrar Sesión</a>
+                    </div>
             </div>
-        </div>
     </nav>
+
+
 
     <div class="container-fluid px-4">
         <div class="row">
@@ -206,37 +316,41 @@ $espacios_activos = array_filter($espacios, function ($e) {
         document.addEventListener('DOMContentLoaded', function() {
             var calendarEl = document.getElementById('calendar');
 
-           var calendar = new FullCalendar.Calendar(calendarEl, {
-            initialView: 'timeGridWeek', 
-            locale: 'es',
-            slotMinTime: '07:00:00',
-            slotMaxTime: '22:00:00',
-            allDaySlot: false,
-            displayEventTime: true, 
-            
-            headerToolbar: {
-                left: 'prev,next today',
-                center: 'title',
-                right: 'dayGridMonth,timeGridWeek,timeGridDay'
-            },
-            
-            events: {
-                url: '../../controllers/api_eventos.php',
-                failure: function() {
-                    Swal.fire({ icon: 'error', title: 'Error de Conexión', text: 'No se pudieron cargar los horarios de la base de datos.' });
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'timeGridWeek',
+                locale: 'es',
+                slotMinTime: '07:00:00',
+                slotMaxTime: '22:00:00',
+                allDaySlot: false,
+                displayEventTime: true,
+
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+
+                events: {
+                    url: '../../controllers/api_eventos.php',
+                    failure: function() {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error de Conexión',
+                            text: 'No se pudieron cargar los horarios de la base de datos.'
+                        });
+                    }
+                },
+
+                dateClick: function(info) {
+                    let fechaHora = info.dateStr.split('T');
+                    if (fechaHora.length > 1) {
+                        document.getElementById('fecha_input').value = fechaHora[0];
+                        document.getElementById('hora_inicio_input').value = fechaHora[1].substring(0, 5);
+                    } else {
+                        document.getElementById('fecha_input').value = info.dateStr;
+                    }
                 }
-            },
-            
-            dateClick: function(info) {
-                let fechaHora = info.dateStr.split('T');
-                if(fechaHora.length > 1) {
-                    document.getElementById('fecha_input').value = fechaHora[0];
-                    document.getElementById('hora_inicio_input').value = fechaHora[1].substring(0,5);
-                } else {
-                    document.getElementById('fecha_input').value = info.dateStr;
-                }
-            }
-        });
+            });
 
             calendar.render();
         });
