@@ -1,5 +1,12 @@
 <?php
-class Space {
+interface IGestionAcademica {
+    public function obtenerEspacios();
+    public function agregarEspacio($nombre, $tipo, $area);
+}
+
+
+
+class Space implements IGestionAcademica {
     private $conn;
 
     public function __construct($db) {
